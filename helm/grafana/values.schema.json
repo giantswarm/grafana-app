@@ -1325,6 +1325,9 @@
                         "azure": {
                             "type": "object",
                             "properties": {
+                                "subnetId": {
+                                    "type": "string"
+                                },
                                 "enabled": {
                                     "type": "boolean"
                                 },
