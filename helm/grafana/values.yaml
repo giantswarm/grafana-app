@@ -176,7 +176,7 @@ postgresqlCluster:
       resourceGroup: ""
       #-- Azure Subscription ID (optional, will be looked up from AzureCluster CR if not provided)
       subscriptionId: ""
-      #-- Full Azure resource ID of the subnet the private endpoint is created in (optional, defaults to the <resourceGroup>-vnet/node-subnet subnet)
+      #-- Full Azure resource ID of the subnet the private endpoint is created in (optional, defaults to the <resourceGroup>-vnet/subnets/node-subnet subnet)
       subnetId: ""
       #-- Container configuration for Grafana PostgreSQL backups
       container:
