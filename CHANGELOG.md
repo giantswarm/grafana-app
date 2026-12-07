@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.45.0] - 2026-12-07
+
 ### Added
 
 - Add `postgresqlCluster.crossplane.azure.subnetId` to create the Azure storage private endpoint in a custom subnet.
@@ -683,7 +685,8 @@ Added:
 - images retagged for Giant Swarm registries
 - simple functionality test to get login web page
 
-[Unreleased]: https://github.com/giantswarm/grafana-app/compare/v2.44.0...HEAD
+[Unreleased]: https://github.com/giantswarm/grafana-app/compare/v2.45.0...HEAD
+[2.45.0]: https://github.com/giantswarm/grafana-app/compare/v2.44.0...v2.45.0
 [2.44.0]: https://github.com/giantswarm/grafana-app/compare/v2.43.0...v2.44.0
 [2.43.0]: https://github.com/giantswarm/grafana-app/compare/v2.42.0...v2.43.0
 [2.42.0]: https://github.com/giantswarm/grafana-app/compare/v2.41.0...v2.42.0
