@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Add `postgresqlCluster.crossplane.azure.subnetId` to create the Azure storage private endpoint in a custom subnet, for clusters that don't use the default `<resourceGroup>-vnet/subnets/node-subnet`.
+- Add `postgresqlCluster.crossplane.azure.subnetId` to create the Azure storage private endpoint in a custom subnet.
 
 ## [2.44.0] - 2026-11-24
 
