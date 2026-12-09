@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Let grafana-mcp render images with the main Grafana's image renderer.
 - Sign in each mcp-observability-platform caller to grafana-mcp with their Dex token.
 - Fail the install when `grafanaMcp.grafana.ini.auth.jwt.expect_claims` misses the Dex issuer (`iss`) or the audience (`aud`).
+- Grant grafana-mcp org roles only for groups of the Dex connector that the org mapping names, for example `giantswarm-github:admins`.
 
 ## [2.44.0] - 2026-11-24
 

@@ -103,7 +103,7 @@ tests:
     asserts:
       - matchRegex:
           path: data["grafana.ini"]
-          pattern: '\[auth\.jwt\]\n\s*auto_sign_up = true\n\s*cache_ttl = 5m\n\s*enabled = true\n\s*header_name = X-JWT-Assertion\n\s*org_attribute_path = groups\n\s*role_attribute_path = to_string\(''None''\)\n\s*role_attribute_strict = true\n\s*username_attribute_path = join\('':'', \[federated_claims\.connector_id, replace\(email, ''@'', ''_at_''\)\]\)\n'
+          pattern: '\[auth\.jwt\]\n\s*auto_sign_up = true\n\s*cache_ttl = 5m\n\s*enabled = true\n\s*header_name = X-JWT-Assertion\n\s*org_attribute_path = let \$connector = federated_claims\.connector_id in groups\[\*\]\.join\('':'', \[\$connector, @\]\)\n\s*role_attribute_path = to_string\(''None''\)\n\s*role_attribute_strict = true\n\s*username_attribute_path = join\('':'', \[federated_claims\.connector_id, replace\(email, ''@'', ''_at_''\)\]\)\n'
       - notMatchRegex:
           path: data["grafana.ini"]
           pattern: 'email_claim|email_attribute_path|username_claim'
