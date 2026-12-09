@@ -5,7 +5,7 @@
 {{- $containerName := .Values.postgresqlCluster.crossplane.azure.container.name | default "grafana-backups" -}}
 {{- $storageAccountName := include "grafana.crossplane.azure.storageAccountName" (dict "containerName" $containerName) -}}
 {{- $subscriptionId := include "grafana.crossplane.azure.subscriptionId" . -}}
-{{- $subnetId := printf "/subscriptions/%s/resourceGroups/%s/providers/Microsoft.Network/virtualNetworks/%s-vnet/subnets/node-subnet" $subscriptionId $resourceGroup $resourceGroup -}}
+{{- $subnetId := .Values.postgresqlCluster.crossplane.azure.subnetId | default (printf "/subscriptions/%s/resourceGroups/%s/providers/Microsoft.Network/virtualNetworks/%s-vnet/subnets/node-subnet" $subscriptionId $resourceGroup $resourceGroup) -}}
 {{- $storageAccountId := printf "/subscriptions/%s/resourceGroups/%s/providers/Microsoft.Storage/storageAccounts/%s" $subscriptionId $resourceGroup $storageAccountName -}}
 ---
 apiVersion: network.azure.upbound.io/v1beta1

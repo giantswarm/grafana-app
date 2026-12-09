@@ -1,4 +1,4 @@
-suite: grafana-mcp image and selector labels
+suite: grafana-mcp image, database and selector labels
 templates:
   - charts/grafana/templates/deployment.yaml
   - charts/grafanaMcp/templates/deployment.yaml
@@ -7,7 +7,11 @@ release:
   name: grafana
   namespace: monitoring
 set:
-  grafanaMcp.enabled: true
+  grafanaMcp:
+    enabled: true
+    grafana.ini:
+      database:
+        type: postgres
 tests:
 
   - it: renders both Deployments with the same image
@@ -76,6 +80,33 @@ tests:
     set:
       grafanaMcp.enabled: false
       grafanaMcp.image.tag: 13.2.4
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: fails when grafana-mcp has no database
+    template: templates/grafana-mcp-validate.yaml
+    set:
+      grafanaMcp:
+        grafana.ini:
+          database: null
+    asserts:
+      - failedTemplate:
+          errorPattern: 'grafanaMcp.grafana.ini.database.type \(""\) must name the main Grafana''s database'
+
+  - it: fails when grafana-mcp uses SQLite
+    template: templates/grafana-mcp-validate.yaml
+    set:
+      grafanaMcp:
+        grafana.ini:
+          database:
+            type: sqlite3
+    asserts:
+      - failedTemplate:
+          errorPattern: 'grafanaMcp.grafana.ini.database.type \("sqlite3"\) must name the main Grafana''s database'
+
+  - it: passes with matching images and a shared database
+    template: templates/grafana-mcp-validate.yaml
     asserts:
       - hasDocuments:
           count: 0
