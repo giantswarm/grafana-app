@@ -1313,6 +1313,9 @@
                                 "enabled": {
                                     "type": "boolean"
                                 },
+                                "expect_claims": {
+                                    "type": "string"
+                                },
                                 "header_name": {
                                     "type": "string"
                                 },
@@ -1670,6 +1673,9 @@
                         "azure": {
                             "type": "object",
                             "properties": {
+                                "subnetId": {
+                                    "type": "string"
+                                },
                                 "enabled": {
                                     "type": "boolean"
                                 },
