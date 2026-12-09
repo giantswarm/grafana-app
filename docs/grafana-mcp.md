@@ -17,6 +17,7 @@ The alias receives `global.*` and none of the `grafana.*` values, so `values.yam
   The Service, ServiceMonitor and policies of the main Grafana select `app.kubernetes.io/name: grafana` and do not select them.
 - **Image.** `grafanaMcp.image` must equal `grafana.image` (registry, repository, tag and sha).
   The render fails when they differ, because both instances migrate the same database.
+- **Database.** The render fails when `grafana.ini.database.type` is empty or `sqlite3`, because `grafana-mcp` must use the main Grafana's database.
   One Helm upgrade changes both Deployments.
 - **Rollout.** One replica, no PodDisruptionBudget.
   The rolling update sets `maxSurge: 1` and `maxUnavailable: 0`, so the new pod is Ready before the old pod stops.
@@ -26,7 +27,10 @@ The alias receives `global.*` and none of the `grafana.*` values, so `values.yam
   `[auth.jwt]` reads the token from `X-JWT-Assertion`, caches the Dex keys for 5 minutes and signs up users on their first call.
   The login is the Dex connector id and the email, with `@` replaced by `_at_`, for example `giantswarm-github:theo_at_giantswarm.io`.
   No email claim is mapped, so a token never links to an existing user by email.
-  Org roles come only from the JWT org mapping, read from the `groups` claim, with strict role mapping.
+  The render fails when `expect_claims` misses the Dex issuer (`iss`) or the audience (`aud`), because Grafana would otherwise accept every token that Dex signs.
+  Org roles come only from the JWT org mapping, with strict role mapping.
+  Each group of the `groups` claim carries its Dex connector id, for example `giantswarm-github:admins`, so a group of one connector never matches the mapping of another.
+  A token without a connector id fails the login.
 - **JWT org mapping.** `GF_AUTH_JWT_ORG_MAPPING` reads key `orgMapping` of Secret `grafana-mcp-org-mapping`, which observability-operator writes.
   The reference is optional: without the Secret, `grafana-mcp` starts and every caller gets role None.
 - **Alerting.** `[unified_alerting] execute_alerts = false`: only the main Grafana evaluates alerts. The alerting API stays available.
