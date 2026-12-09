@@ -20,4 +20,16 @@ render when grafana-mcp has no shared database.
 {{- if or (eq $dbType "") (eq $dbType "sqlite3") }}
 {{- fail (printf "grafanaMcp.grafana.ini.database.type (%q) must name the main Grafana's database: grafana-mcp would otherwise run on its own SQLite file" $dbType) }}
 {{- end }}
+{{/*
+Without an expected issuer and audience, Grafana accepts every token that Dex
+signs, including the tokens of other Dex clients: fail the render when
+expect_claims misses iss or aud.
+*/}}
+{{- $jwt := index .Values.grafanaMcp "grafana.ini" "auth.jwt" | default dict }}
+{{- $claims := $jwt.expect_claims | default "{}" | toString | fromJson }}
+{{- range $claim := list "iss" "aud" }}
+{{- if not (index $claims $claim) }}
+{{- fail (printf "grafanaMcp.grafana.ini.auth.jwt.expect_claims must set %q: grafana-mcp would otherwise accept the tokens of every Dex client" $claim) }}
+{{- end }}
+{{- end }}
 {{- end }}
