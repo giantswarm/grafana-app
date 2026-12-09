@@ -1383,6 +1383,7 @@ grafanaMcp:
 
   # Allowed callers of grafana-mcp, used by its CiliumNetworkPolicy.
   ciliumNetworkPolicy:
+    enabled: true
     # The MCP server pods.
     mcpClients:
       namespace: mcp-observability-platform
