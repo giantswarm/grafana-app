@@ -1398,10 +1398,7 @@ grafanaMcp:
       # takes the display name from the name claim.
       username_attribute_path: "join(':', [federated_claims.connector_id, replace(email, '@', '_at_')])"
       # Org roles come only from the JWT org mapping (GF_AUTH_JWT_ORG_MAPPING).
-      # Each group carries its Dex connector id, e.g. giantswarm-github:admins,
-      # so a group of one connector never matches the mapping of another. A
-      # token without a connector id fails the login.
-      org_attribute_path: "let $connector = federated_claims.connector_id in groups[*].join(':', [$connector, @])"
+      org_attribute_path: groups
       role_attribute_strict: true
       role_attribute_path: to_string('None')
     server:
