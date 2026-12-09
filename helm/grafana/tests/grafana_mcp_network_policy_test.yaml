@@ -131,14 +131,26 @@ tests:
               - cluster
               - world
 
-  - it: renders no grafana-mcp policy while Cilium policies are off
+  - it: renders no grafana-mcp policy while its Cilium policy is off
     set:
       grafanaMcp.enabled: true
-      ciliumNetworkPolicy.enabled: false
+      grafanaMcp.ciliumNetworkPolicy.enabled: false
     template: templates/grafana-mcp-cilium-network-policy.yaml
     asserts:
       - hasDocuments:
           count: 0
+
+  - it: renders the grafana-mcp policy while its Cilium policy is on and the root Cilium policies are off
+    set:
+      grafanaMcp.enabled: true
+      grafanaMcp.ciliumNetworkPolicy.enabled: true
+      ciliumNetworkPolicy.enabled: false
+    template: templates/grafana-mcp-cilium-network-policy.yaml
+    asserts:
+      - hasDocuments:
+          count: 1
+      - isKind:
+          of: CiliumNetworkPolicy
 
   - it: opens the image renderer policy to grafana-mcp in both directions
     set:

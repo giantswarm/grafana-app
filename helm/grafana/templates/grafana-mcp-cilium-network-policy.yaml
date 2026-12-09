@@ -1,4 +1,4 @@
-{{- if and .Values.grafanaMcp.enabled .Values.ciliumNetworkPolicy.enabled }}
+{{- if and .Values.grafanaMcp.enabled .Values.grafanaMcp.ciliumNetworkPolicy.enabled }}
 # grafana-mcp accepts the caller's Dex token as identity, so only the MCP server,
 # the image renderer and the metrics scrapers may reach it.
 apiVersion: cilium.io/v2
