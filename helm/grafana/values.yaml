@@ -1281,7 +1281,8 @@ grafana:
 # This is the upstream Grafana chart a second time, under the alias grafanaMcp.
 # It receives `global.*` but none of the `grafana.*` values above, so every
 # default it needs is repeated here. The installation supplies the database,
-# the image renderer and the plugins.
+# the image renderer and the plugins. The render fails when
+# `grafana.ini.database.type` is empty or `sqlite3`.
 #
 # Its pods carry `app.kubernetes.io/name: grafanaMcp`, so the Service,
 # ServiceMonitor and policies of the main Grafana do not select them.

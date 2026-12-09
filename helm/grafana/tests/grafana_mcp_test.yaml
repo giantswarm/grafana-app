@@ -15,7 +15,11 @@ release:
   name: grafana
   namespace: monitoring
 set:
-  grafanaMcp.enabled: true
+  grafanaMcp:
+    enabled: true
+    grafana.ini:
+      database:
+        type: postgres
 tests:
 
   - it: renders one replica
