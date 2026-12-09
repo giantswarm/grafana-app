@@ -1169,6 +1169,9 @@
                 "ciliumNetworkPolicy": {
                     "type": "object",
                     "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        },
                         "mcpClients": {
                             "type": "object",
                             "properties": {
