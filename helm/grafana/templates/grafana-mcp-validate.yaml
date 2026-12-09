@@ -11,4 +11,16 @@ render when the two images differ.
 {{- fail (printf "grafanaMcp.image.%s (%q) must equal grafana.image.%s (%q): grafana-mcp shares the main Grafana's database and must run the same image" $key $mcp $key $main) }}
 {{- end }}
 {{- end }}
+{{/*
+Without an expected issuer and audience, Grafana accepts every token that Dex
+signs, including the tokens of other Dex clients: fail the render when
+expect_claims misses iss or aud.
+*/}}
+{{- $jwt := index .Values.grafanaMcp "grafana.ini" "auth.jwt" | default dict }}
+{{- $claims := $jwt.expect_claims | default "{}" | toString | fromJson }}
+{{- range $claim := list "iss" "aud" }}
+{{- if not (index $claims $claim) }}
+{{- fail (printf "grafanaMcp.grafana.ini.auth.jwt.expect_claims must set %q: grafana-mcp would otherwise accept the tokens of every Dex client" $claim) }}
+{{- end }}
+{{- end }}
 {{- end }}

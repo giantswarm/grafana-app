@@ -1380,7 +1380,8 @@ grafanaMcp:
     auth.basic:
       enabled: false
     # The installation adds jwk_set_url and expect_claims (Dex issuer and the
-    # mcp-observability-platform audience).
+    # mcp-observability-platform audience). The render fails when expect_claims
+    # misses iss or aud.
     auth.jwt:
       enabled: true
       header_name: X-JWT-Assertion

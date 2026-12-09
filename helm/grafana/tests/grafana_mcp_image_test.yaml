@@ -1,4 +1,4 @@
-suite: grafana-mcp image and selector labels
+suite: grafana-mcp image, token claims and selector labels
 templates:
   - charts/grafana/templates/deployment.yaml
   - charts/grafanaMcp/templates/deployment.yaml
@@ -7,7 +7,11 @@ release:
   name: grafana
   namespace: monitoring
 set:
-  grafanaMcp.enabled: true
+  grafanaMcp:
+    enabled: true
+    grafana.ini:
+      auth.jwt:
+        expect_claims: '{"iss": "https://dex.example.com", "aud": "mcp-observability-platform"}'
 tests:
 
   - it: renders both Deployments with the same image
@@ -76,6 +80,34 @@ tests:
     set:
       grafanaMcp.enabled: false
       grafanaMcp.image.tag: 13.2.4
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: fails when expect_claims is empty
+    template: templates/grafana-mcp-validate.yaml
+    set:
+      grafanaMcp:
+        grafana.ini:
+          auth.jwt:
+            expect_claims: ""
+    asserts:
+      - failedTemplate:
+          errorPattern: 'grafanaMcp.grafana.ini.auth.jwt.expect_claims must set "iss"'
+
+  - it: fails when expect_claims has no audience
+    template: templates/grafana-mcp-validate.yaml
+    set:
+      grafanaMcp:
+        grafana.ini:
+          auth.jwt:
+            expect_claims: '{"iss": "https://dex.example.com"}'
+    asserts:
+      - failedTemplate:
+          errorPattern: 'grafanaMcp.grafana.ini.auth.jwt.expect_claims must set "aud"'
+
+  - it: passes with matching images and the expected claims
+    template: templates/grafana-mcp-validate.yaml
     asserts:
       - hasDocuments:
           count: 0
