@@ -26,6 +26,8 @@ The alias receives `global.*` and none of the `grafana.*` values, so `values.yam
 - **Auth.** The login form and basic auth are off.
   `[auth.jwt]` reads the token from `X-JWT-Assertion`, caches the Dex keys for 5 minutes and signs up users on their first call.
   The login is the Dex connector id and the email, with `@` replaced by `_at_`, for example `giantswarm-github:theo_at_giantswarm.io`.
+  The login needs the token claim `federated_claims.connector_id`.
+  Dex adds this claim when the client requests the `federated:id` scope.
   No email claim is mapped, so a token never links to an existing user by email.
   The render fails when `expect_claims` misses the Dex issuer (`iss`) or the audience (`aud`), because Grafana would otherwise accept every token that Dex signs.
   Org roles come only from the JWT org mapping, read from the `groups` claim, with strict role mapping.
