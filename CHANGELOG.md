@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add `grafanaMcp.enabled` to run grafana-mcp, a second Grafana instance for mcp-observability-platform that shares the main Grafana's database.
+- Fail the install when `grafanaMcp.image` differs from `grafana.image`.
+- Fail the install when `grafanaMcp.grafana.ini.database.type` is empty or `sqlite3`.
+
 ## [2.45.0] - 2026-12-07
 
 ### Added
