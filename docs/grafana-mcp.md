@@ -39,7 +39,9 @@ The alias receives `global.*` and none of the `grafana.*` values, so `values.yam
 
 ## Network policies
 
-With `ciliumNetworkPolicy.enabled` (the default), the chart renders the CiliumNetworkPolicy `grafana-mcp`:
+`grafanaMcp.ciliumNetworkPolicy.enabled` turns the CiliumNetworkPolicy `grafana-mcp` on or off. It is on by default.
+The root `ciliumNetworkPolicy.enabled` does not change it.
+The policy allows:
 
 - Ingress on port 3000 from the MCP server pods (`grafanaMcp.ciliumNetworkPolicy.mcpClients`), the image renderer and the metrics scrapers (`grafanaMcp.ciliumNetworkPolicy.metricsScrapers`).
 - Egress to the database, the image renderer, DNS, and the `cluster` and `world` entities for Dex and the datasources, the same as the main Grafana.
