@@ -1,4 +1,4 @@
-suite: grafana-mcp image, token claims and selector labels
+suite: grafana-mcp image, database, token claims and selector labels
 templates:
   - charts/grafana/templates/deployment.yaml
   - charts/grafanaMcp/templates/deployment.yaml
@@ -10,6 +10,8 @@ set:
   grafanaMcp:
     enabled: true
     grafana.ini:
+      database:
+        type: postgres
       auth.jwt:
         expect_claims: '{"iss": "https://dex.example.com", "aud": "mcp-observability-platform"}'
 tests:
@@ -84,6 +86,27 @@ tests:
       - hasDocuments:
           count: 0
 
+  - it: fails when grafana-mcp has no database
+    template: templates/grafana-mcp-validate.yaml
+    set:
+      grafanaMcp:
+        grafana.ini:
+          database: null
+    asserts:
+      - failedTemplate:
+          errorPattern: 'grafanaMcp.grafana.ini.database.type \(""\) must name the main Grafana''s database'
+
+  - it: fails when grafana-mcp uses SQLite
+    template: templates/grafana-mcp-validate.yaml
+    set:
+      grafanaMcp:
+        grafana.ini:
+          database:
+            type: sqlite3
+    asserts:
+      - failedTemplate:
+          errorPattern: 'grafanaMcp.grafana.ini.database.type \("sqlite3"\) must name the main Grafana''s database'
+
   - it: fails when expect_claims is empty
     template: templates/grafana-mcp-validate.yaml
     set:
@@ -106,7 +129,7 @@ tests:
       - failedTemplate:
           errorPattern: 'grafanaMcp.grafana.ini.auth.jwt.expect_claims must set "aud"'
 
-  - it: passes with matching images and the expected claims
+  - it: passes with matching images, a shared database and the expected claims
     template: templates/grafana-mcp-validate.yaml
     asserts:
       - hasDocuments:

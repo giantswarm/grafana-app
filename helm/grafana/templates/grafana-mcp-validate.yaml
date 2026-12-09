@@ -12,6 +12,15 @@ render when the two images differ.
 {{- end }}
 {{- end }}
 {{/*
+Without a database section, Grafana falls back to its own SQLite file: fail the
+render when grafana-mcp has no shared database.
+*/}}
+{{- $db := index .Values.grafanaMcp "grafana.ini" "database" | default dict }}
+{{- $dbType := $db.type | default "" | toString }}
+{{- if or (eq $dbType "") (eq $dbType "sqlite3") }}
+{{- fail (printf "grafanaMcp.grafana.ini.database.type (%q) must name the main Grafana's database: grafana-mcp would otherwise run on its own SQLite file" $dbType) }}
+{{- end }}
+{{/*
 Without an expected issuer and audience, Grafana accepts every token that Dex
 signs, including the tokens of other Dex clients: fail the render when
 expect_claims misses iss or aud.
