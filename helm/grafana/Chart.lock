@@ -1,12 +1,12 @@
 dependencies:
 - name: grafana
   repository: https://grafana-community.github.io/helm-charts
-  version: 14.4.0
+  version: 14.9.0
 - name: grafana
   repository: https://grafana-community.github.io/helm-charts
-  version: 14.4.0
+  version: 14.9.0
 - name: pg-cluster-recovery-test
   repository: https://giantswarm.github.io/giantswarm-catalog
   version: 0.5.0
-digest: sha256:c285bc4df6f40322c0ecd75eac46c1b62a785d5c6eb26eb7c91453905562d24e
-generated: "2026-11-26T00:31:44.495803823+01:00"
+digest: sha256:84c5d010b667774a4ccb8f9742c4207858fd08f466e14a1fa4185d56054cafcb
+generated: "2026-12-10T07:38:05.309130031Z"
