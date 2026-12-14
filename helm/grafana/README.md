@@ -226,7 +226,7 @@ This version requires Helm >= 3.1.0.
 | `imageRenderer.enabled`                    | Enable the image-renderer deployment & service                                     | `false`                          |
 | `imageRenderer.image.registry`             | image-renderer Image registry                                                      | `gsoci.azurecr.io`               |
 | `imageRenderer.image.repository`           | image-renderer Image repository                                                    | `giantswarm/grafana-image-renderer` |
-| `imageRenderer.image.tag`                  | image-renderer Image tag                                                           | `v5.12.4`                        |
+| `imageRenderer.image.tag`                  | image-renderer Image tag                                                           | `v5.12.10`                       |
 | `imageRenderer.image.sha`                  | image-renderer Image sha (optional)                                                | `""`                             |
 | `imageRenderer.image.pullPolicy`           | image-renderer ImagePullPolicy                                                     | `IfNotPresent`                   |
 | `imageRenderer.env`                        | extra env-vars for image-renderer                                                  | `{}`                             |

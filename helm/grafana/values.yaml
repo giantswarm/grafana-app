@@ -315,7 +315,7 @@ grafana:
   # its own logo again - no other harm.
   extraConfigmapMounts:
     - name: giantswarm-branding-icon
-      mountPath: /usr/share/grafana/public/build/static/img/grafana_icon.1e0deb6b.svg
+      mountPath: /usr/share/grafana/public/build/static/img/grafana_icon.8da070fb.svg
       subPath: grafana_icon.svg
       configMap: grafana-branding
       readOnly: true

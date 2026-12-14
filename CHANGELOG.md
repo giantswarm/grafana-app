@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fail the install when `grafanaMcp.image` differs from `grafana.image`.
 - Fail the install when `grafanaMcp.grafana.ini.database.type` is empty or `sqlite3`.
 
+### Fixed
+
+- Show the Giant Swarm logo in Grafana 13.3.
+
 ## [2.45.0] - 2026-12-07
 
 ### Added
