@@ -73,6 +73,7 @@ workflows:
 
       - architect/run-tests-with-ats:
           name: run-chart-tests-with-ats
+          app-test-suite_container_tag: "1.1.1"
           filters:
             # Do not trigger the job on merge to main.
             branches:
