@@ -1,0 +1,23 @@
+{{/*
+grafana-mcp and the main Grafana share one database, so they must run the same
+Grafana version. The grafanaMcp alias does not inherit grafana.image: fail the
+render when the two images differ.
+*/}}
+{{- if .Values.grafanaMcp.enabled }}
+{{- range $key := list "registry" "repository" "tag" "sha" }}
+{{- $main := index $.Values.grafana.image $key | default "" | toString }}
+{{- $mcp := index $.Values.grafanaMcp.image $key | default "" | toString }}
+{{- if ne $main $mcp }}
+{{- fail (printf "grafanaMcp.image.%s (%q) must equal grafana.image.%s (%q): grafana-mcp shares the main Grafana's database and must run the same image" $key $mcp $key $main) }}
+{{- end }}
+{{- end }}
+{{/*
+Without a database section, Grafana falls back to its own SQLite file: fail the
+render when grafana-mcp has no shared database.
+*/}}
+{{- $db := index .Values.grafanaMcp "grafana.ini" "database" | default dict }}
+{{- $dbType := $db.type | default "" | toString }}
+{{- if or (eq $dbType "") (eq $dbType "sqlite3") }}
+{{- fail (printf "grafanaMcp.grafana.ini.database.type (%q) must name the main Grafana's database: grafana-mcp would otherwise run on its own SQLite file" $dbType) }}
+{{- end }}
+{{- end }}
