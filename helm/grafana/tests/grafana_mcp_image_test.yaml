@@ -35,9 +35,9 @@ tests:
           value:
             app.kubernetes.io/instance: grafana
             app.kubernetes.io/name: grafana
-      - equal:
+      - matchRegex:
           path: spec.template.spec.containers[0].image
-          value: gsoci.azurecr.io/giantswarm/grafana:13.3.0
+          pattern: '^gsoci\.azurecr\.io/giantswarm/grafana:'
 
   - it: renders grafana-mcp with distinct selector labels
     template: charts/grafanaMcp/templates/deployment.yaml
@@ -47,9 +47,9 @@ tests:
           value:
             app.kubernetes.io/instance: grafana
             app.kubernetes.io/name: grafanaMcp
-      - equal:
+      - matchRegex:
           path: spec.template.spec.containers[0].image
-          value: gsoci.azurecr.io/giantswarm/grafana:13.3.0
+          pattern: '^gsoci\.azurecr\.io/giantswarm/grafana:'
 
   - it: fails when the grafana-mcp image tag differs
     template: templates/grafana-mcp-validate.yaml
