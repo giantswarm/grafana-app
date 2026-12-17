@@ -1398,6 +1398,9 @@ grafanaMcp:
       # takes the display name from the name claim.
       username_attribute_path: "join(':', [federated_claims.connector_id, replace(email, '@', '_at_')])"
       # Org roles come only from the JWT org mapping (GF_AUTH_JWT_ORG_MAPPING).
+      # The mapping matches the group name only. It does not check the Dex
+      # connector yet, so a group of the same name from another connector gets
+      # the same role: https://github.com/giantswarm/giantswarm/issues/39876
       org_attribute_path: groups
       role_attribute_strict: true
       role_attribute_path: to_string('None')
