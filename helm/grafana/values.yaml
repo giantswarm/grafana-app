@@ -350,7 +350,7 @@ grafana:
   downloadDashboardsImage:
     registry: gsoci.azurecr.io
     repository: giantswarm/curl
-    tag: 8.23.0
+    tag: 8.24.0
     sha: ""
     pullPolicy: IfNotPresent
 
